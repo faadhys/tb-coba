@@ -18,8 +18,13 @@ loc:{la:-6.2088,lo:106.8456,n:'Jakarta'}};
 D.days[T]={top:[{t:'Antar anak sekolah',d:1},{t:'Masak makan siang',d:1},{t:'Telepon ibu',d:0}],win:'',pg:3,ib:{'1':1},rh:{},dz:{},air:5};
 var hd={};for(var i=0;i<3;i++){for(var k=0;k<5;k++){var x=new Date(d.getTime()-(62-i*28-k)*864e5);hd[x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())]=1}}D.hdd=hd;
 var m={'teman-harian-v1':JSON.stringify(D)};
-var fake={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};
+var base=null,LIM=5,locked=false;
+function cnt(o){if(Array.isArray(o)){var n=o.length;o.forEach(function(x){n+=cnt(x)});return n}if(o&&typeof o==='object'){var t=0;Object.keys(o).forEach(function(k){t+=cnt(o[k])});return t}return 0}
+function lock(title,msg){if(locked)return;locked=true;var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(10,30,34,.78);display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif';o.innerHTML='<div style="background:#fff;color:#1f2a33;border-radius:26px;padding:26px 22px;max-width:360px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)"><div style="font-size:21px;font-weight:800;margin-bottom:8px">'+title+'</div><p style="margin:0 0 18px;line-height:1.55;color:#4b5963">'+msg+'</p><a href="https://lynk.id/faadhys/3ox78dlqpnnq" target="_blank" rel="noopener" style="display:block;background:#ffd678;color:#10343c;text-decoration:none;font-weight:800;padding:14px;border-radius:999px;margin-bottom:10px">Dapatkan versi lengkap Rp35.000</a><button onclick="location.reload()" style="width:100%;border:0;background:#e7eef0;color:#1f2a33;font-weight:700;padding:13px;border-radius:999px;font-size:15px">Mulai demo lagi</button></div>';document.body.appendChild(o)}
+setTimeout(function(){lock('Waktu demo habis','Waktu mencoba demo sudah 5 menit. Suka dengan isinya? Versi lengkap menyimpan semua catatanmu di HP dan tanpa batas.')},300000);
+var fake={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v);if(base!==null){try{if(cnt(JSON.parse(m[k]))-base>LIM)lock('Batas demo tercapai','Di demo kamu bisa menambah sampai '+LIM+' isian. Versi lengkap tanpa batas dan semua catatanmu tersimpan di HP.')}catch(e){}}},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return fake}})}catch(e){}
+window.addEventListener('load',function(){setTimeout(function(){try{save()}catch(e){}try{base=cnt(JSON.parse(m['teman-harian-v1']))}catch(e){}},900)});
 })();
 </script>
 <style>
@@ -1368,6 +1373,11 @@ Object.keys(DAY).forEach(function(k){D[k]=DAY[k]});
 setInterval(chk,20000);chk();autoInit();
 Object.assign(D,{"Penyimpanan penuh":["Storage full","التخزين ممتلئ"],"Catatan terbaru belum tersimpan karena memori HP atau browser penuh. Kosongkan sedikit ruang di HP, lalu simpan file cadangan sekarang supaya datamu aman.":["Your latest notes were not saved because the phone or browser storage is full. Free up some space, then save a backup file now to keep your data safe.","لم تُحفظ أحدث ملاحظاتك لأن ذاكرة الهاتف أو المتصفح ممتلئة. وفّر بعض المساحة ثم احفظ ملف نسخة احتياطية الآن."],"Simpan file cadangan":["Save backup file","احفظ ملف النسخة الاحتياطية"],"Waktunya cadangan":["Time for a backup","حان وقت النسخ الاحتياطي"],"Datamu hanya ada di HP ini. Simpan file cadangan dua minggu sekali supaya aman kalau HP diganti atau hilang.":["Your data lives only on this phone. Save a backup file every two weeks so it stays safe if you change or lose your phone.","بياناتك موجودة على هذا الهاتف فقط. احفظ ملف نسخة احتياطية كل أسبوعين لتبقى آمنة إن غيّرت هاتفك أو فقدته."],"Nanti saja":["Later","لاحقًا"]});
 render();
+</script>
+<script>
+(function(){var K=['s:Cadangan data','s:Kunci PIN','s:Cadangan otomatis'],H=['Cadangan data','Cadangan ditemukan','Cadangan otomatis','Kunci PIN','Waktunya cadangan'];
+function clean(){var a=document.getElementById('app');if(!a)return;a.querySelectorAll('details.sub').forEach(function(d){if(K.indexOf(d.getAttribute('data-k'))>-1)d.remove()});a.querySelectorAll('.card').forEach(function(c){var h=c.querySelector('h2');if(h&&H.indexOf(h.textContent.trim())>-1)c.remove()});var f=document.getElementById('bfl');if(f)f.remove()}
+new MutationObserver(clean).observe(document.getElementById('app'),{childList:true});clean()})();
 </script>
 </body>
 </html>
